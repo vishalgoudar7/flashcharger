@@ -1,0 +1,271 @@
+.navbar-wrapper {
+  position: fixed;
+  top: 8px;
+  left: 0;
+  right: 0;
+  z-index: 2000;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0 24px;
+  margin: 0;
+  pointer-events: none;
+}
+
+.flash-navbar {
+  display: block;
+  width: min(100%, 1180px);
+  padding: 0;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 50px;
+  background: rgba(17, 24, 39, 0.7);
+  box-shadow: 0 22px 60px rgba(2, 6, 23, 0.42);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  pointer-events: auto;
+}
+
+.flash-navbar__inner {
+  min-height: 50px;
+  padding: 0 18px;
+}
+
+.flash-navbar__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.flash-navbar__logo {
+  display: block;
+  width: auto;
+  height: 38px;
+  filter: drop-shadow(0 10px 24px rgba(249, 115, 22, 0.22));
+}
+
+.flash-navbar__brand-text {
+  color: #ffffff;
+  font-size: 1.08rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.flash-navbar__brand-text::first-letter {
+  color: #f97316;
+}
+
+.flash-navbar__collapse {
+  justify-content: center;
+}
+
+.flash-navbar__nav {
+  align-items: center;
+  gap: 6px;
+  margin: 0 auto;
+}
+
+.flash-navbar__link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 16px !important;
+  color: #d1d5db !important;
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  border: 0;
+  background: transparent;
+  border-radius: 999px;
+  transition: color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+.flash-navbar__link::after {
+  content: "";
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 6px;
+  height: 2px;
+  border-radius: 999px;
+  background: #f97316;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.3s ease;
+}
+
+.flash-navbar__link:hover,
+.flash-navbar__link:focus {
+  color: #ffffff !important;
+  background: rgba(249, 115, 22, 0.08);
+  box-shadow: 0 0 22px rgba(249, 115, 22, 0.16);
+}
+
+.flash-navbar__link:hover::after,
+.flash-navbar__link:focus::after,
+.flash-navbar__link.active-link::after,
+.flash-navbar__dropdown-toggle.show::after {
+  transform: scaleX(1);
+}
+
+.flash-navbar__link.active-link {
+  color: #ffffff !important;
+}
+
+.flash-navbar__dropdown {
+  position: relative;
+}
+
+.flash-navbar__dropdown-toggle {
+  appearance: none;
+}
+
+.flash-navbar__dropdown-toggle.dropdown-toggle::after {
+  margin-left: 8px;
+  border-top-color: rgba(249, 250, 251, 0.92);
+  vertical-align: middle;
+  transition: transform 0.3s ease;
+}
+
+.flash-navbar__dropdown-toggle.show.dropdown-toggle::after {
+  transform: rotate(180deg);
+}
+
+.flash-navbar__dropdown-menu {
+  margin-top: 14px;
+  padding: 10px;
+  min-width: 220px;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 22px;
+  background: rgba(15, 23, 42, 0.96);
+  box-shadow: 0 24px 48px rgba(2, 6, 23, 0.45);
+}
+
+.flash-navbar__dropdown-item {
+  border-radius: 14px;
+  padding: 11px 14px;
+  color: #d1d5db;
+  font-size: 0.95rem;
+  transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+
+.flash-navbar__dropdown-item:hover,
+.flash-navbar__dropdown-item:focus {
+  color: #ffffff;
+  background: rgba(249, 115, 22, 0.12);
+  transform: translateX(2px);
+}
+
+.flash-navbar__dropdown-item.active,
+.flash-navbar__dropdown-item:active {
+  color: #ffffff;
+  background: rgba(249, 115, 22, 0.18);
+}
+
+.flash-navbar__toggler {
+  border: 1px solid rgba(249, 115, 22, 0.24);
+  border-radius: 999px;
+  padding: 8px;
+  background: rgba(30, 41, 59, 0.65);
+  box-shadow: 0 10px 30px rgba(2, 6, 23, 0.28);
+}
+
+.flash-navbar__toggler:focus {
+  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.24);
+}
+
+.flash-navbar__toggler-icon {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 22px;
+  height: 18px;
+}
+
+.flash-navbar__toggler-icon span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  border-radius: 999px;
+  background: #ffffff;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.flash-navbar__toggler:not(.collapsed) .flash-navbar__toggler-icon span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.flash-navbar__toggler:not(.collapsed) .flash-navbar__toggler-icon span:nth-child(2) {
+  opacity: 0;
+}
+
+.flash-navbar__toggler:not(.collapsed) .flash-navbar__toggler-icon span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+@media (min-width: 992px) {
+  .flash-navbar__collapse {
+    flex-grow: 1;
+  }
+}
+
+@media (max-width: 991px) {
+  .navbar-wrapper {
+    top: 8px;
+    padding: 0 16px;
+  }
+
+  .flash-navbar {
+    border-radius: 32px;
+  }
+
+  .flash-navbar__inner {
+    min-height: auto;
+    padding: 12px 16px;
+  }
+
+  .flash-navbar__brand {
+    max-width: calc(100% - 76px);
+  }
+
+  .flash-navbar__logo {
+    height: 34px;
+  }
+
+  .flash-navbar__brand-text {
+    font-size: 1rem;
+  }
+
+  .flash-navbar__collapse {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(148, 163, 184, 0.14);
+  }
+
+  .flash-navbar__nav {
+    align-items: stretch;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .flash-navbar__link {
+    width: 100%;
+    justify-content: center;
+    padding: 12px 16px !important;
+  }
+
+  .flash-navbar__link::after {
+    left: 24px;
+    right: 24px;
+  }
+
+  .flash-navbar__dropdown-menu {
+    margin-top: 10px;
+    padding: 8px;
+    background: rgba(2, 6, 23, 0.92);
+  }
+}
